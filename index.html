@@ -2,14 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Full Maze Chase</title>
-<style>* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-canvas { display: block; }
+<title>Maze Chase</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+}
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+canvas {
+    display: block;
+}
+# down {
+    position: absolute;
+    bottom: 10px;
+    left: 50%,;
+    transform: translateX(-50%);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+#dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rfgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 30px 50px;
+    border-radius: 10px;
+    text-align: center;
+}
+#dialog button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #0a0;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+#dialog button:hover {
+    background: #0c0;
+}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<script src="src/game.js"></script>
+  <canvas id="game" width="560" height="560"></canvas>
+  <div id="down"><span?>Score: </span><span id="score">0</span></div>
+  <div id="dialog" style="display:none;">
+</div>
+  <script type="module" src="src/main.js"></script>
 </body>
-</html>
