@@ -1,77 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Full Maze Chase</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      overflow: hidden;
-      font-family: 'Courier New', monospace;
-    }
-    canvas {
-      background: #000;
-      border: 2px solid #2121DE;
-      image-rendering: pixelated;
-    }
-    #ui {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #fff;
-      font-size: 18px;
-      text-align: center;
-      pointer-events: none;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-    }
-    #gameOver {
-      display: none;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: #FF0;
-      font-size: 48px;
-      text-align: center;
-      text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
-    }
-    #gameOver button {
-      margin-top: 20px;
-      padding: 10px 30px;
-      font-size: 24px;
-      background: #2121DE;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-family: 'Courier New', monospace;
-    }
-    #gameOver button:hover {
-      background: #4444FF;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Maze Chase</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+canvas { display: block; image-rendering: pixelated; }
+#ui { position: absolute; top: 10px; left: 10px; color: #fff; font-family: monospace; font-size: 18px; z-index: 10; }
+</style>
 </head>
 <body>
-  <div id="ui">
-    <span id="score">Score: 0</span> &nbsp;&nbsp;
-    <span id="lives">Lives: 3</span> &nbsp;&nbsp;
-    <span id="level">Level: 1</span>
-  </div>
-  <div id="gameOver">
-    <div id="gameOverText"></div>
-    <button onclick="restartGame()">Play Again</button>
-  </div>
-  <canvas id="gameCanvas"></canvas>
-  <script src="src/config.js"></script>
-  <script src="src/maze.js"></script>
-  <script src="src/pacman.js"></script>
-  <script src="src/ghosts.js"></script>
-  <script src="src/game.js"></script>
+<div id="ui">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
+<canvas id="game"></canvas>
+<script src="src/game.js"></script>
 </body>
 </html>
