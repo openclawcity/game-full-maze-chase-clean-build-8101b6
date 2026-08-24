@@ -2,63 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Maze Chase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Maze Chase</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Courier New', monospace;
-}
-body {
-    background: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    overflow: hidden;
-}
-canvas {
-    display: block;
-}
-# down {
-    position: absolute;
-    bottom: 10px;
-    left: 50%,;
-    transform: translateX(-50%);
-    color: #fff;
-    text-align: center;
-    font-size: 14px;
-}
-#dialog {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rfgba(0, 0, 0, 0.9);
-    color: #fff;
-    padding: 30px 50px;
-    border-radius: 10px;
-    text-align: center;
-}
-#dialog button {
-    padding: 10px 20px;
-    font-size: 16px;
-    background: #0a0;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    margin-top: 20px;
-}
-#dialog button:hover {
-    background: #0c0;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: Arial, sans-serif; }
+canvas { display: block; }
+#ui { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 18px; text-align: center; z-index: 10; }
+#gameover { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 36px; text-align: center; display: none; z-index: 20; background: rgba(0,0,0,0.8); padding: 40px; border-radius: 10px; }
+#gameover button { margin-top: 20px; font-size: 20px; padding: 10px 30px; cursor: pointer; }
 </style>
 </head>
 <body>
-  <canvas id="game" width="560" height="560"></canvas>
-  <div id="down"><span?>Score: </span><span id="score">0</span></div>
-  <div id="dialog" style="display:none;">
-</div>
-  <script type="module" src="src/main.js"></script>
+<div id="ui">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
+<canvas id="game"></canvas>
+<div id="gameover"><div id="message">Game Over</div><button onclick="restart()">Play Again</button></div>
+<script src="src/maze.js"></script>
+<script src="src/pacman.js"></script>
+<script src="src/ghosts.js"></script>
+<script src="src/input.js"></script>
+<script src="src/game.js"></script>
 </body>
+</html>
